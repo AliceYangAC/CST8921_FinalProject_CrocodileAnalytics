@@ -1,6 +1,6 @@
-# Azure Crocodile Data Platform
+# CST8921 - Final Project: Crocodile Prediction Data Platform
 
-**Stack:** Terraform · ADLS Gen2 (bronze/silver/gold/reference) · Event Hubs · Stream Analytics · ADF · Azure ML · Azure AI Foundry (gpt-4.1-mini) · Azure SQL · Key Vault · Power BI
+**Stack:** Terraform, ADLS Gen2 (bronze/silver/gold/reference), Event Hubs, Stream Analytics, ADF, Azure ML, Azure AI Foundry (gpt-4.1-mini), Azure SQL, Key Vault, Power BI
 
 **Data flow:**
 ```
