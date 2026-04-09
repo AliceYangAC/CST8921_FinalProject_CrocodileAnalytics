@@ -33,7 +33,7 @@ crocodile_simulator.py ──► Event Hubs ──► Stream Analytics ──►
 The simulator emits only directly observable field measurements: what a field researcher could record without knowing the species:
 
 | Field                 | Source             |
-| --------------------- | ------------------ |
+|  |  |
 | `observed_length_m`   | Simulator          |
 | `observed_weight_kg`  | Simulator          |
 | `age_class`           | Simulator          |
@@ -58,7 +58,7 @@ The simulator emits only directly observable field measurements: what a field re
 
 Both flags plus the candidate lists are written to SQL, so Power BI can report accuracy independently for species and country predictions.
 
----
+
 
 ## 1. Prerequisites
 
@@ -71,7 +71,7 @@ az login
 az account set --subscription "<your-subscription-id>"
 ```
 
----
+
 
 ## 2. Deploy Infrastructure
 
@@ -95,7 +95,7 @@ terraform output -json > outputs.json
 > - `keyVaultName` -> e.g. `croc-kv-ab12cd`
 > - `sqlServerEndpoint` -> e.g. `croc-sql-ab12cd.database.windows.net`
 
----
+
 
 ## 3. Post-Deployment Setup (in order)
 
@@ -117,7 +117,7 @@ az storage blob upload \
   --auth-mode login
 ```
 
----
+
 
 ### Step 2: Create SQL Tables
 
@@ -157,14 +157,14 @@ CREATE TABLE dbo.crocodile_classifications (
 );
 ```
 
----
+
 
 ### Step 3: Start Stream Analytics
 
 1. Portal -> **Stream Analytics jobs** -> `croc-asa` -> **Start** -> **Now** -> **Start**
 2. Leave running. Writes 5-minute windowed aggregates (grouped by `habitat_type`) to `ADLS gold/stream/`
 
----
+
 
 ### Step 4: Build the ADF Pipeline (Bronze -> Silver with Reference Join)
 
@@ -172,8 +172,8 @@ CREATE TABLE dbo.crocodile_classifications (
 
 2. **Create datasets** (`LS_ADLS_MSI` linked service already exists from Terraform):
 
-   | Name           | Format        | Container   | Path                        |
-   | -------------- | ------------- | ----------- | --------------------------- |
+   | Name | Format | Container | Path |
+   | ---- | ------ | --------- ||
    | `DS_Bronze`    | JSON          | `bronze`    | *(wildcard)*                |
    | `DS_Silver`    | JSON          | `silver`    | `cleaned_observations.json` |
    | `DS_Reference` | DelimitedText | `reference` | `crocodile_dataset.csv`     |
@@ -199,7 +199,7 @@ CREATE TABLE dbo.crocodile_classifications (
    - New pipeline -> drag **Data flow** -> select `DF_BronzeToSilver`
    - Click **Debug** to test (populate bronze first by running the simulator)
 
----
+
 
 ### Step 5: Set Up Azure ML
 
@@ -275,9 +275,9 @@ conn.close()
 print(f"Wrote {len(results)} rows to dbo.crocodile_classifications")
 ```
 
----
 
-## 4. Run the Full Pipeline End-to-End
+
+## 4. Run 
 
 **A. Start the simulator:**
 ```bash
@@ -305,7 +305,7 @@ ADF Studio -> `PL_BronzeToSilver` -> **Trigger now**. When **Succeeded**, silver
    - Bar: `predicted_country` distribution across all observations
    - Bar: `confidence` score distribution by `scientific_name`
 
----
+
 
 ## 5. Tear Down
 
