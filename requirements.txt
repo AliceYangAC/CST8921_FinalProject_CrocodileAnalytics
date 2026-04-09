@@ -1,0 +1,5 @@
+azure-eventhub
+azure-keyvault-secrets
+azure-identity
+openai
+pandas
