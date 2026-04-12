@@ -20,7 +20,7 @@ The goal is to demonstrate an E2E modern data platform based on everything learn
 
 ## Data Details
 
-### Simulator Data
+### Simulator Streaming Data
 
 The simulator emits only what a field researcher could directly observe, with no species knowledge:
 
@@ -37,11 +37,9 @@ The simulator emits only what a field researcher could directly observe, with no
 
 GPT makes one core judgment: which species does this observation most likely belong to, given the physical measurements and habitat? Everything else follows from that identification. The common name, scientific name, family, and genus are all consistent names for the same animal. The conservation status and most likely country are known attributes of that species, not separate independent guesses. If the species identification is correct, the remaining fields will be correct too. If it is wrong, they will all be wrong together. This is what the validation step measures.
 
-### Kaggle Data
+### Kaggle Reference Data -> Dashboards
 
-`crocodile_dataset.csv` contains 1000 observations across 18 species and 47 countries. It serves two roles in the pipeline:
-
-Add a step 1.5 between the two, or restructure as three steps:
+`crocodile_dataset.csv` contains 1000 observations across 18 species and 47 countries. It is processed through the pipeline in the following three steps:
 
 1. **ADF:** The raw CSV is stored in `ADLS reference/`. When ADF processes a bronze observation, it looks up the observation's `habitat_type` and `age_class` in the CSV and attaches the matching candidate species and candidate countries. The enriched result is written to `ADLS silver/`.
 
