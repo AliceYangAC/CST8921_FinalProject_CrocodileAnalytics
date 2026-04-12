@@ -35,7 +35,7 @@ The simulator emits only what a field researcher could directly observe, with no
 | `common_name`, `scientific_name`, `family`, `genus` | **GPT species identification**                |
 | `conservation_status`, `predicted_country`          | **Derived from GPT's species identification** |
 
-GPT makes one core judgment: which species does this observation most likely belong to, given the physical measurements and habitat? Everything else follows from that identification. The common name, scientific name, family, and genus are all consistent names for the same animal. The conservation status and most likely country are known attributes of that species, not separate independent guesses. If the species identification is correct, the remaining fields will be correct too. If it is wrong, they will all be wrong together. This is what the validation step measures.
+The LLM (GPT-4.1 mini) primarily judges what species does this observation most likely belong to, given the physical measurements and habitat. The other unknown data inferences follows from that identification. The common name, scientific name, family, and genus are all consistent names for the same animal. The conservation status and most likely country are known attributes of that species, not separate independent guesses. If the species identification is correct, the remaining fields will be correct too. If it is wrong, they will all be wrong together. This is what the validation step measures.
 
 ### Kaggle Reference Data -> Dashboards
 
